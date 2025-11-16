@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Downloader & File Sharing</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Media Downloader & File Sharing</h1>
+            <p class="subtitle">Download from URLs, YouTube, or upload your own files</p>
+        </header>
+
+        <div class="legal-notice">
+            <strong>Legal Notice:</strong> Only download content you have permission to download.
+            Respect copyright laws and terms of service. This tool is for personal, educational,
+            and authorized use only.
+        </div>
+
+        <div class="status-bar" id="statusBar">
+            <span id="statusText"></span>
+            <div class="loading-spinner" id="loadingSpinner"></div>
+        </div>
+
+        <!-- URL Download Section -->
+        <section class="card">
+            <h2>Download from URL</h2>
+            <p class="description">Paste any direct file URL to download it to the server</p>
+            <form id="urlDownloadForm">
+                <input
+                    type="text"
+                    id="urlInput"
+                    placeholder="https://example.com/file.pdf"
+                    required
+                >
+                <button type="submit" class="btn btn-primary">Download</button>
+            </form>
+        </section>
+
+        <!-- YouTube Download Section -->
+        <section class="card">
+            <h2>Download from YouTube</h2>
+            <p class="description">Download videos or audio from YouTube (requires yt-dlp installed)</p>
+            <form id="youtubeDownloadForm">
+                <input
+                    type="text"
+                    id="youtubeUrlInput"
+                    placeholder="https://www.youtube.com/watch?v=..."
+                    required
+                >
+                <div class="format-selector">
+                    <label>
+                        <input type="radio" name="format" value="video" checked>
+                        Video
+                    </label>
+                    <label>
+                        <input type="radio" name="format" value="audio">
+                        Audio Only (MP3)
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">Download from YouTube</button>
+            </form>
+        </section>
+
+        <!-- File Upload Section -->
+        <section class="card">
+            <h2>Upload File</h2>
+            <p class="description">Upload a file to the server and get a shareable link</p>
+            <form id="fileUploadForm">
+                <div class="file-input-wrapper">
+                    <input
+                        type="file"
+                        id="fileInput"
+                        required
+                    >
+                    <label for="fileInput" class="file-input-label">
+                        <span id="fileInputText">Choose file...</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">Upload</button>
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section class="card results-card" id="resultsCard" style="display: none;">
+            <h2>Download Ready</h2>
+            <div class="result-content">
+                <div class="result-info">
+                    <p><strong>Filename:</strong> <span id="resultFilename"></span></p>
+                    <p id="resultSize" style="display: none;"><strong>Size:</strong> <span id="resultSizeValue"></span></p>
+                </div>
+                <div class="result-links">
+                    <a id="downloadLink" href="#" class="btn btn-success" download>Download File</a>
+                    <button id="copyLinkBtn" class="btn btn-secondary">Copy Link</button>
+                </div>
+                <div id="shareableLink" class="shareable-link" style="display: none;">
+                    <p><strong>Shareable Link:</strong></p>
+                    <input type="text" id="shareableLinkInput" readonly>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Section -->
+        <section class="card error-card" id="errorCard" style="display: none;">
+            <h2>Error</h2>
+            <p id="errorMessage"></p>
+            <button onclick="clearError()" class="btn btn-secondary">Dismiss</button>
+        </section>
+
+        <footer>
+            <p>Server Status: <span id="serverStatus" class="status-indicator">Checking...</span></p>
+            <p class="small">Make sure to comply with all applicable laws and terms of service when downloading content.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
